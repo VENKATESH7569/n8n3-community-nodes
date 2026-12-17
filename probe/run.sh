@@ -19,7 +19,8 @@ start() { # version volume [docker args...]
   docker run -d --name n8n -p 5678:5678 -e N8N_SECURE_COOKIE=false -e N8N_DIAGNOSTICS_ENABLED=false \
     "$@" -v "$volume:/home/node/.n8n" "$image:$version" >/dev/null
   for _ in $(seq 90); do
-    [ "$(curl -s -o /dev/null -w '%{http_code}' $base/rest/settings)" = 200 ] && return 0
+    # While starting, n8n answers 200 with a plain text page, so look for JSON.
+    curl -s $base/rest/settings | grep -q '^{' && return 0
     sleep 2
   done
   docker logs n8n | tail -40; return 1
@@ -47,7 +48,7 @@ install() { # package@version -> http code and message
 start "$old" base
 curl -sf -c "$jar" -H 'content-type: application/json' \
   -d "{\"email\":\"probe@example.com\",\"firstName\":\"P\",\"lastName\":\"P\",$creds}" $base/rest/owner/setup >/dev/null
-for p in "${packages[@]}"; do echo "install on $old: $p -> $(install "$p" | cut -c1-120)"; done
+for p in "${packages[@]}"; do echo "install on $old: $p -> $(install "$p" | cut -c1-200)"; done
 record "before" "$old"
 docker stop n8n >/dev/null
 
