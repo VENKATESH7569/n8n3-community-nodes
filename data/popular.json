@@ -2751,6 +2751,12 @@
    "description": "The most powerful PDF toolkit for n8n — HTML to PDF, sign PDF, OCR, extract tables, merge/split, compress, convert to Excel/Word/PPTX, and 30+ more operations"
   },
   {
+   "name": "n8n-nodes-pdfgigi",
+   "version": "0.2.0",
+   "weekly": 422,
+   "description": "n8n node for PDFGigi: create PDFs from a template and JSON, from HTML or from a web address, and start workflows on new PDFs."
+  },
+  {
    "name": "n8n-nodes-stackin",
    "version": "0.3.1",
    "weekly": 422,
@@ -8719,12 +8725,6 @@
    "version": "0.8.0",
    "weekly": 88,
    "description": "n8n community node for Lexeri terminology management with full API support"
-  },
-  {
-   "name": "n8n-nodes-llmlayer",
-   "version": "1.0.3",
-   "weekly": 88,
-   "description": "n8n node for LLMLayer Web Search & Answer API"
   },
   {
    "name": "n8n-nodes-notion-advanced",
