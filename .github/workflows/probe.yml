@@ -1,6 +1,11 @@
 name: probe
+# Upgrades a real n8n 2 to n8n 3 with community nodes installed. That runs
+# third-party code, so the job has no secrets and only hands over a JSON file.
 on:
+  schedule:
+    - cron: '47 5 * * 4'
   push:
+    branches: [main]
     paths: ['probe/**', '.github/workflows/probe.yml']
   workflow_dispatch:
 permissions:
@@ -13,8 +18,38 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - run: bash probe/run.sh 2.50.14 3.6.5 work/probe.json
+      - run: |
+          mapfile -t v < <(python3 -m n3n.versions)
+          bash probe/run.sh "${v[0]}" "${v[1]}" work/probe.json
       - uses: actions/upload-artifact@v4
         with:
           name: probe
           path: work/probe.json
+  save:
+    needs: probe
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    concurrency:
+      group: data
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: probe
+          path: work
+      - run: python3 -m probe.merge work/probe.json
+      - name: Commit data
+        run: |
+          git config user.name "n8n3-community-nodes bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet || git commit -m "data: probe $(date -u +%F)"
+          ok=0
+          for n in 1 2 3; do
+            if git pull --rebase -X theirs -q origin main && git push; then ok=1; break; fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((n * 15))
+          done
+          [ "$ok" = 1 ]

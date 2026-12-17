@@ -33,10 +33,14 @@ def verified_rows(get=get_json):
     rows, page = [], 1
     while True:
         query = [(f"fields[{i}]", f) for i, f in enumerate(FIELDS)]
-        query += [("pagination[page]", page), ("pagination[pageSize]", 100)]
+        query += [("pagination[page]", page), ("pagination[pageSize]", 100), ("sort", "id:asc")]
         body = get(VERIFIED_API + "?" + urllib.parse.urlencode(query))
         rows += [r["attributes"] for r in body["data"]]
-        if page >= body["meta"]["pagination"]["pageCount"]:
+        info = body["meta"]["pagination"]
+        if page >= info["pageCount"]:
+            # A missing row would show up as a wrong "not verified".
+            if len(rows) != info["total"]:
+                raise ValueError(f"got {len(rows)} rows of {info['total']}")
             return rows
         page += 1
 
@@ -90,6 +94,20 @@ def popular(pages=8, get=get_json):
     return sorted(out.values(), key=lambda p: (-p["weekly"], p["name"])), body["total"]
 
 
+def changes(old, new, today):
+    """Packages that entered or left the verified list, newest first."""
+    out = [{"date": today, "package": n, "type": "verified", "version": new[n]["latest"]}
+           for n in new if n not in old]
+    out += [{"date": today, "package": n, "type": "removed", "version": old[n]["latest"]}
+            for n in old if n not in new]
+    return sorted(out, key=lambda e: (e["type"], e["package"]))
+
+
+def read(name, default):
+    path = DATA / name
+    return json.loads(path.read_text()) if path.is_file() else default
+
+
 def main():
     verified = group(verified_rows())
     if len(verified) < 1000:
@@ -99,7 +117,10 @@ def main():
         sys.exit(f"only {len(rows)} npm packages: refusing to overwrite the data")
     today = time.strftime("%Y-%m-%d", time.gmtime())
     DATA.mkdir(exist_ok=True)
+    before = read("verified.json", {"packages": verified})["packages"]
+    events = changes(before, verified, today) + read("events.json", [])
     for name, body in (
+        ("events.json", events[:300]),
         ("verified.json", {"date": today, "source": VERIFIED_API, "packages": verified}),
         ("popular.json", {"date": today, "npm_total": total, "packages": rows}),
     ):

@@ -2,6 +2,17 @@
  "date": "2026-12-17",
  "source": "https://api.n8n.io/api/community-nodes",
  "packages": {
+  "@12happy/n8n-nodes-12happy": {
+   "latest": "0.1.3",
+   "versions": [
+    "0.1.3"
+   ],
+   "official": true,
+   "nodes": [
+    "12happy",
+    "12happy Trigger"
+   ]
+  },
   "@1msg/n8n-nodes-1msg": {
    "latest": "0.1.9",
    "versions": [
@@ -2383,6 +2394,17 @@
    "nodes": [
     "Fibery",
     "Fibery Trigger"
+   ]
+  },
+  "@field-ascend/n8n-nodes-field-ascend": {
+   "latest": "1.0.0",
+   "versions": [
+    "1.0.0"
+   ],
+   "official": true,
+   "nodes": [
+    "Field Ascend",
+    "Field Ascend Trigger"
    ]
   },
   "@finlight/n8n-nodes-finlight": {
@@ -5087,6 +5109,17 @@
     "RevenueBase"
    ]
   },
+  "@revo-ai/n8n-nodes-revo": {
+   "latest": "0.2.0",
+   "versions": [
+    "0.2.0"
+   ],
+   "official": true,
+   "nodes": [
+    "Revo AI",
+    "Revo AI Trigger"
+   ]
+  },
   "@rightech/n8n-nodes-ric": {
    "latest": "0.0.11",
    "versions": [
@@ -5270,6 +5303,17 @@
    "official": true,
    "nodes": [
     "Salvy"
+   ]
+  },
+  "@schedurly/n8n-nodes-schedurly": {
+   "latest": "0.1.3",
+   "versions": [
+    "0.1.3"
+   ],
+   "official": true,
+   "nodes": [
+    "Schedurly",
+    "Schedurly Trigger"
    ]
   },
   "@scitlab/n8n-nodes-doccape": {
@@ -8479,6 +8523,16 @@
     "Bi-Way Trigger"
    ]
   },
+  "n8n-nodes-bkash": {
+   "latest": "0.1.2",
+   "versions": [
+    "0.1.2"
+   ],
+   "official": false,
+   "nodes": [
+    "bKash"
+   ]
+  },
   "n8n-nodes-blackbee": {
    "latest": "0.2.3",
    "versions": [
@@ -11403,6 +11457,16 @@
     "ErsatzTV"
    ]
   },
+  "n8n-nodes-esignly": {
+   "latest": "1.0.8",
+   "versions": [
+    "1.0.8"
+   ],
+   "official": true,
+   "nodes": [
+    "eSignly"
+   ]
+  },
   "n8n-nodes-eurovalidate": {
    "latest": "0.1.1",
    "versions": [
@@ -12603,6 +12667,16 @@
     "Glim AI"
    ]
   },
+  "n8n-nodes-globaldatabase": {
+   "latest": "0.2.1",
+   "versions": [
+    "0.2.1"
+   ],
+   "official": true,
+   "nodes": [
+    "Global Database"
+   ]
+  },
   "n8n-nodes-glorycloud": {
    "latest": "0.1.1",
    "versions": [
@@ -12992,6 +13066,16 @@
    "nodes": [
     "HelloHop",
     "HelloHop Trigger"
+   ]
+  },
+  "n8n-nodes-helpingio": {
+   "latest": "0.1.3",
+   "versions": [
+    "0.1.3"
+   ],
+   "official": true,
+   "nodes": [
+    "helping.io"
    ]
   },
   "n8n-nodes-hermoso": {
@@ -16987,6 +17071,17 @@
     "PagBank Connect Trigger"
    ]
   },
+  "n8n-nodes-pageops": {
+   "latest": "0.2.13",
+   "versions": [
+    "0.2.13"
+   ],
+   "official": true,
+   "nodes": [
+    "PageOps",
+    "PageOps Trigger"
+   ]
+  },
   "n8n-nodes-pagepixels-screenshots": {
    "latest": "1.0.0",
    "versions": [
@@ -17952,6 +18047,17 @@
    "official": true,
    "nodes": [
     "Posta"
+   ]
+  },
+  "n8n-nodes-postall": {
+   "latest": "0.1.1",
+   "versions": [
+    "0.1.1"
+   ],
+   "official": true,
+   "nodes": [
+    "PostAll",
+    "PostAll Trigger"
    ]
   },
   "n8n-nodes-postcards": {
@@ -18940,6 +19046,17 @@
    "nodes": [
     "RecentReborn",
     "RecentReborn Trigger"
+   ]
+  },
+  "n8n-nodes-rechnungsrabe": {
+   "latest": "0.3.3",
+   "versions": [
+    "0.3.3"
+   ],
+   "official": true,
+   "nodes": [
+    "Rechnungsrabe",
+    "Rechnungsrabe Trigger"
    ]
   },
   "n8n-nodes-recordhtml": {
@@ -23283,6 +23400,16 @@
     "VidIQ"
    ]
   },
+  "n8n-nodes-vietcodex": {
+   "latest": "0.1.4",
+   "versions": [
+    "0.1.4"
+   ],
+   "official": false,
+   "nodes": [
+    "VietCodex"
+   ]
+  },
   "n8n-nodes-vikunja": {
    "latest": "0.4.1",
    "versions": [
@@ -23349,6 +23476,17 @@
    "official": false,
    "nodes": [
     "Vivere"
+   ]
+  },
+  "n8n-nodes-vk-community": {
+   "latest": "0.2.0",
+   "versions": [
+    "0.2.0"
+   ],
+   "official": false,
+   "nodes": [
+    "VK Community",
+    "VK Community Trigger"
    ]
   },
   "n8n-nodes-vntana": {
@@ -23514,6 +23652,17 @@
     "Wapio Trigger"
    ]
   },
+  "n8n-nodes-wappalyzer": {
+   "latest": "1.0.0",
+   "versions": [
+    "1.0.0"
+   ],
+   "official": true,
+   "nodes": [
+    "Wappalyzer",
+    "Wappalyzer Trigger"
+   ]
+  },
   "n8n-nodes-warmy-io": {
    "latest": "0.1.4",
    "versions": [
@@ -23556,6 +23705,17 @@
    "nodes": [
     "WatchFor",
     "WatchFor Trigger"
+   ]
+  },
+  "n8n-nodes-watchgoose": {
+   "latest": "0.1.0",
+   "versions": [
+    "0.1.0"
+   ],
+   "official": true,
+   "nodes": [
+    "Watchgoose",
+    "Watchgoose Trigger"
    ]
   },
   "n8n-nodes-watchstate": {

@@ -735,6 +735,12 @@
    "description": "n8n basic network nodes to send data via TCP and UDP protocols."
   },
   {
+   "name": "n8n-nodes-convertfly",
+   "version": "0.1.3",
+   "weekly": 975,
+   "description": "n8n community node for ConvertFly: convert, compress and OCR files (documents, images, audio, video, e-books, archives) and capture web pages."
+  },
+  {
    "name": "n8n-nodes-sb-render",
    "version": "1.6.6",
    "weekly": 961,
@@ -823,12 +829,6 @@
    "version": "1.0.3",
    "weekly": 912,
    "description": "n8n community node to send SMS with Wenova Link"
-  },
-  {
-   "name": "n8n-nodes-gitlab-devflow",
-   "version": "0.2.1",
-   "weekly": 907,
-   "description": "n8n community node for GitLab developer workflow: merge requests, pipelines with failed job logs, to-dos, issues and a one-call My Work summary. AI Agent ready."
   },
   {
    "name": "n8n-nodes-azure-openai-ms-oauth2",
@@ -2751,12 +2751,6 @@
    "description": "The most powerful PDF toolkit for n8n — HTML to PDF, sign PDF, OCR, extract tables, merge/split, compress, convert to Excel/Word/PPTX, and 30+ more operations"
   },
   {
-   "name": "n8n-nodes-pdfgigi",
-   "version": "0.2.0",
-   "weekly": 422,
-   "description": "n8n node for PDFGigi: create PDFs from a template and JSON, from HTML or from a web address, and start workflows on new PDFs."
-  },
-  {
    "name": "n8n-nodes-stackin",
    "version": "0.3.1",
    "weekly": 422,
@@ -4527,12 +4521,6 @@
    "description": "n8n node for Claude Code SDK integration with MCP support"
   },
   {
-   "name": "n8n-nodes-binary-to-url",
-   "version": "0.2.4",
-   "weekly": 286,
-   "description": "n8n community node for creating temporary URLs for binary files within workflow execution"
-  },
-  {
    "name": "n8n-nodes-openstack-swift",
    "version": "0.8.8",
    "weekly": 286,
@@ -4945,6 +4933,12 @@
    "version": "2.4.0",
    "weekly": 268,
    "description": "n8n community node for NVIDIA NIM - Chat completions and image analysis with NVIDIA AI models"
+  },
+  {
+   "name": "n8n-nodes-salesforge",
+   "version": "0.1.1",
+   "weekly": 268,
+   "description": "n8n community node for Salesforge sequences, contacts, threads, and Primebox labels"
   },
   {
    "name": "n8n-nodes-wiizo-chat",
@@ -6819,6 +6813,12 @@
    "description": "Multi-SQL Queries node for n8n powered by FoxSchema (@foxschema/db): execute multiple SQL queries serially (pipeline) or in parallel across one shared credentia"
   },
   {
+   "name": "n8n-nodes-trackingtime",
+   "version": "1.0.2",
+   "weekly": 169,
+   "description": "Simple, powerful time and attendance tracking API."
+  },
+  {
    "name": "n8n-nodes-rd",
    "version": "0.0.6",
    "weekly": 168,
@@ -7389,12 +7389,6 @@
    "description": "n8n community node that evaluates Unleash feature flags through the Frontend API"
   },
   {
-   "name": "@ycloud-ai/n8n-nodes-ycloud",
-   "version": "0.1.12",
-   "weekly": 137,
-   "description": "n8n community node for YCloud API integration"
-  },
-  {
    "name": "n8n-nodes-brickken-api",
    "version": "2.0.2",
    "weekly": 137,
@@ -7867,6 +7861,12 @@
    "version": "0.5.0",
    "weekly": 116,
    "description": "The official n8n node for the Fish Audio API."
+  },
+  {
+   "name": "n8n-nodes-gitlab-devflow",
+   "version": "0.2.1",
+   "weekly": 116,
+   "description": "n8n community node for GitLab developer workflow: merge requests, pipelines with failed job logs, to-dos, issues and a one-call My Work summary. AI Agent ready."
   },
   {
    "name": "n8n-nodes-newlead",
@@ -8956,7 +8956,7 @@
   },
   {
    "name": "n8n-nodes-fonadalabs",
-   "version": "0.2.4",
+   "version": "0.2.5",
    "weekly": 83,
    "description": "Transcribe audio and generate speech with FonadaLabs in n8n"
   },
@@ -9001,12 +9001,6 @@
    "version": "0.1.3",
    "weekly": 82,
    "description": "n8n nodes for Obviouslead: get your leads and start workflows when a prospect replies, books a meeting or views your page."
-  },
-  {
-   "name": "n8n-nodes-smstunnel",
-   "version": "1.2.0",
-   "weekly": 82,
-   "description": "n8n community node for SMSTunnel — send texts from your workflows through your own Android phone and number."
   },
   {
    "name": "n8n-nodes-suno",
@@ -10719,12 +10713,6 @@
    "description": "Salesteam for n8n: add and update leads, manage lead lists, pause or resume campaigns and people, tag leads, read conversations, and start workflows from signed"
   },
   {
-   "name": "n8n-nodes-theseoagent",
-   "version": "1.0.0",
-   "weekly": 51,
-   "description": "n8n community node for The SEO Agent: keyword research with real search data, deep SEO audits, fact-checked article generation and native CMS publishing over th"
-  },
-  {
    "name": "n8n-nodes-yolfi",
    "version": "0.1.2",
    "weekly": 51,
@@ -11607,6 +11595,12 @@
    "description": "n8n node for US Google Maps business leads with phone, website, rating and optional reviews (Apify Actor by OpenData Best)"
   },
   {
+   "name": "n8n-nodes-liteo",
+   "version": "0.1.0",
+   "weekly": 35,
+   "description": "n8n nodes for Liteo, the CRM for businesses that sell, install and service equipment: add leads, manage contacts, businesses, deals and tasks, and start workflo"
+  },
+  {
    "name": "n8n-nodes-novinmarketing",
    "version": "1.3.5",
    "weekly": 35,
@@ -11719,6 +11713,12 @@
    "version": "0.1.2",
    "weekly": 33,
    "description": "n8n community node for XposedOrNot: check email addresses and domains for data breach exposure"
+  },
+  {
+   "name": "@flowtailor-de/n8n-nodes-pdf-lib",
+   "version": "0.2.0",
+   "weekly": 32,
+   "description": "n8n custom node for PDF manipulation using pdf-lib"
   },
   {
    "name": "n8n-nodes-digi-tech-sdk",

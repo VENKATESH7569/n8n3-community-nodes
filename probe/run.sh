@@ -49,22 +49,23 @@ start "$old" base
 curl -sf -c "$jar" -H 'content-type: application/json' \
   -d "{\"email\":\"probe@example.com\",\"firstName\":\"P\",\"lastName\":\"P\",$creds}" $base/rest/owner/setup >/dev/null
 for p in "${packages[@]}"; do echo "install on $old: $p -> $(install "$p" | cut -c1-200)"; done
-record "before" "$old"
+record before "$old"
+echo "--- nodes/package.json as the user sees it"; docker exec n8n cat /home/node/.n8n/nodes/package.json
 docker stop n8n >/dev/null
 
 copy() { docker volume create "$1" >/dev/null; docker run --rm -u 0 --entrypoint sh -v base:/a -v "$1:/b" "$image:$old" -c 'cp -a /a/. /b/'; }
 for v in kept explicit lost; do copy $v; done
 
-start "$new" kept; login; record "upgrade, volume kept, variable not set" "$new"
+start "$new" kept; login; record kept "$new"
 for p in n8n-nodes-chatwoot@0.1.40 @elevenlabs/n8n-nodes-elevenlabs@0.2.4; do
   reply=$(install "$p"); echo "install on $new: $p -> $reply"
   echo "::notice title=install on $new::$p -> $reply"
 done
 start "$new" explicit -e N8N_UNVERIFIED_PACKAGES_ENABLED=true; login
-record "upgrade, volume kept, variable set to true" "$new"
+record explicit "$new"
 
 docker run --rm -u 0 --entrypoint sh -v lost:/b "$image:$old" -c 'rm -rf /b/nodes'
 start "$new" lost -e N8N_REINSTALL_MISSING_PACKAGES=true; login
-record "upgrade, nodes folder lost, N8N_REINSTALL_MISSING_PACKAGES=true" "$new"
+record lost "$new"
 docker rm -f n8n >/dev/null
 mkdir -p "$(dirname "$out")"; cp "$tmp/results.json" "$out"; cat "$out"

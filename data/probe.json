@@ -1,0 +1,73 @@
+{
+ "date": "2026-12-17",
+ "scenarios": {
+  "before": {
+   "n8n": "2.50.14",
+   "packages": {
+    "n8n-nodes-evolution-api": {
+     "version": "1.0.4",
+     "loads": true
+    },
+    "n8n-nodes-palatine-speech": {
+     "version": "1.2.1",
+     "loads": true
+    },
+    "@elevenlabs/n8n-nodes-elevenlabs": {
+     "version": "0.2.4",
+     "loads": true
+    }
+   }
+  },
+  "kept": {
+   "n8n": "3.6.5",
+   "packages": {
+    "n8n-nodes-evolution-api": {
+     "version": "1.0.4",
+     "loads": true
+    },
+    "n8n-nodes-palatine-speech": {
+     "version": "1.2.1",
+     "loads": true
+    },
+    "@elevenlabs/n8n-nodes-elevenlabs": {
+     "version": "0.2.4",
+     "loads": true
+    }
+   }
+  },
+  "explicit": {
+   "n8n": "3.6.5",
+   "packages": {
+    "n8n-nodes-evolution-api": {
+     "version": "1.0.4",
+     "loads": true
+    },
+    "n8n-nodes-palatine-speech": {
+     "version": "1.2.1",
+     "loads": true
+    },
+    "@elevenlabs/n8n-nodes-elevenlabs": {
+     "version": "0.2.4",
+     "loads": true
+    }
+   }
+  },
+  "lost": {
+   "n8n": "3.6.5",
+   "packages": {
+    "n8n-nodes-evolution-api": {
+     "version": "1.0.4",
+     "loads": false
+    },
+    "n8n-nodes-palatine-speech": {
+     "version": "1.2.1",
+     "loads": true
+    },
+    "@elevenlabs/n8n-nodes-elevenlabs": {
+     "version": "0.2.4",
+     "loads": false
+    }
+   }
+  }
+ }
+}
